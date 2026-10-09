@@ -65,7 +65,7 @@ document.addEventListener('keydown',e=>{
 });
 })();
 // TownSquare profile search
-const townSquareProfiles=[{name:"Romeo Montague",url:"/profiles/romeo-montague/"},{name:"Benvolio",url:"/profiles/benvolio/"},{name:"Mercutio",url:"/profiles/mercutio/"},{name:"The Apothecary",url:"/profiles/apothecary/"},{name:"Mayor Escalus",url:"/profiles/mayor-escalus/"}];
+const townSquareProfiles=[{name:"Romeo Montague",url:"/profiles/romeo-montague/"},{name:"Benvolio",url:"/profiles/benvolio/"},{name:"Mercutio",url:"/profiles/mercutio/"},{name:"Mayor Escalus",url:"/profiles/mayor-escalus/"}];
 document.querySelectorAll('.search').forEach(input=>{input.addEventListener('keydown',e=>{if(e.key==='Enter'){const q=input.value.trim().toLowerCase();const hit=townSquareProfiles.find(p=>p.name.toLowerCase().includes(q));if(hit){const base=location.hostname.includes('github.io')?'/townsquare':'';location.href=base+hit.url;}}});});
 
 // TownSquare business search augmentation
@@ -100,8 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
     'Romeo': {url:'profiles/romeo-montague/', img:'assets/romeo-profile.jpg'},
     'Benvolio': {url:'profiles/benvolio/', img:'assets/benvolio-profile.jpg'},
     'Mercutio': {url:'profiles/mercutio/', img:'assets/mercutio-profile.jpg'},
-    'The Apothecary': {url:'profiles/apothecary/', img:'assets/apothecary-profile.jpg'},
-    'Apothecary': {url:'profiles/apothecary/', img:'assets/apothecary-profile.jpg'},
     'Capulet': {url:'profiles/lord-capulet/', img:'assets/lord-capulet-profile.jpg'},
     'Mayor Escalus': {url:'profiles/mayor-escalus/', img:'assets/mayor-escalus-profile.jpg'},
     'Rosaline': {url:'profiles/rosaline/', img:'assets/rosaline-profile.jpg'}
@@ -171,12 +169,10 @@ document.addEventListener('DOMContentLoaded', () => {
     ],
     apothLavender:[
       comment('Lawrence','Save me a bundle. I may have a use for it.'),
-      comment('The Apothecary','You always do.',{reply:true}),
       comment('Nurse','Put one aside for me too, please.')
     ],
     apothPrivate:[
       comment('Nurse','Private order? Now you have me curious.'),
-      comment('The Apothecary','That is why it is called private.',{reply:true}),
       comment('Peter','Fair point.',{reply:true})
     ],
     lordParty:[
@@ -472,7 +468,6 @@ document.addEventListener('DOMContentLoaded', () => {
     {slug:'romeo-montague', names:['romeo montague','romeo'], img:'assets/romeo-profile.jpg'},
     {slug:'benvolio', names:['benvolio'], img:'assets/benvolio-profile.jpg'},
     {slug:'mercutio', names:['mercutio'], img:'assets/mercutio-profile.jpg'},
-    {slug:'apothecary', names:['the apothecary','apothecary'], img:'assets/apothecary-profile.jpg'},
     {slug:'lord-capulet', names:['capulet','lord capulet','lord c'], img:'assets/lord-capulet-profile.jpg'},
     {slug:'mayor-escalus', names:['mayor escalus','escalus','mayor'], img:'assets/mayor-escalus-profile.jpg'},
     {slug:'rosaline', names:['rosaline'], img:'assets/rosaline-profile.jpg'}
