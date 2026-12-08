@@ -18,3 +18,11 @@ test('goes nowhere when no name matches', () => {
 test('goes under /townsquare on a github.io address', () => {
   assert.equal(searchDestination('merc', profiles, 'joshuatreeshakespeare.github.io'), '/townsquare/profiles/mercutio/');
 });
+
+test('goes nowhere for a blank query', () => {
+  assert.equal(searchDestination('', profiles, 'romeoandjuliet.joshuatreeshakespeare.org'), undefined);
+});
+
+test('goes nowhere for a query of only spaces', () => {
+  assert.equal(searchDestination('   ', profiles, 'romeoandjuliet.joshuatreeshakespeare.org'), undefined);
+});
