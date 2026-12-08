@@ -1,3 +1,7 @@
+import { findProfile } from './lib/find-profile.js';
+import { pathToSiteRoot } from './lib/path-to-site-root.js';
+import { wrapIndex } from './lib/wrap-index.js';
+
 (()=> {
 const tabs=[...document.querySelectorAll('.tab[data-tab]')];
 const panels=[...document.querySelectorAll('.tab-panel')];
@@ -46,7 +50,7 @@ function show(n){
 function close(){lb.hidden=true;document.body.style.overflow=''; if(i>=0)triggers[i].focus();}
 function move(d){
   if(!triggers.length)return;
-  i=(i+d+triggers.length)%triggers.length;
+  i=wrapIndex(i,d,triggers.length);
   const t=triggers[i];
   img.src=t.dataset.full||t.querySelector('img')?.src||'';
   img.alt=t.querySelector('img')?.alt||'Photo';
@@ -66,7 +70,7 @@ document.addEventListener('keydown',e=>{
 })();
 // TownSquare profile search
 const townSquareProfiles=[{name:"Romeo Montague",url:"/profiles/romeo-montague/"},{name:"Benvolio",url:"/profiles/benvolio/"},{name:"Mercutio",url:"/profiles/mercutio/"},{name:"Mayor Escalus",url:"/profiles/mayor-escalus/"}];
-document.querySelectorAll('.search').forEach(input=>{input.addEventListener('keydown',e=>{if(e.key==='Enter'){const q=input.value.trim().toLowerCase();const hit=townSquareProfiles.find(p=>p.name.toLowerCase().includes(q));if(hit){const base=location.hostname.includes('github.io')?'/townsquare':'';location.href=base+hit.url;}}});});
+document.querySelectorAll('.search').forEach(input=>{input.addEventListener('keydown',e=>{if(e.key==='Enter'){const hit=findProfile(input.value,townSquareProfiles);if(hit){const base=location.hostname.includes('github.io')?'/townsquare':'';location.href=base+hit.url;}}});});
 
 // TownSquare business search augmentation
 document.addEventListener('DOMContentLoaded',()=>{
@@ -89,11 +93,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 /* Interactive comment threads: Update 22 — character-first TownSquare ecosystem. */
 document.addEventListener('DOMContentLoaded', () => {
-  const root = (() => {
-    const p = location.pathname;
-    if (p.includes('/profiles/') || p.includes('/businesses/') || p.includes('/events/')) return '../../';
-    return './';
-  })();
+  const root = pathToSiteRoot(location.pathname);
 
   const people = {
     'Romeo Montague': {url:'profiles/romeo-montague/', img:'assets/romeo-profile.jpg'},
@@ -328,7 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const render=()=>{const source=candidates[current];full.src=source.dataset.full||source.currentSrc||source.src;full.alt=source.alt||'Photo';const multi=candidates.length>1;prevBtn.hidden=!multi;nextBtn.hidden=!multi;};
   const open=n=>{current=n;lastFocus=document.activeElement;render();overlay.hidden=false;document.body.style.overflow='hidden';closeBtn.focus();};
   const close=()=>{overlay.hidden=true;document.body.style.overflow='';full.removeAttribute('src');if(lastFocus&&lastFocus.focus)lastFocus.focus();};
-  const move=d=>{current=(current+d+candidates.length)%candidates.length;render();};
+  const move=d=>{current=wrapIndex(current,d,candidates.length);render();};
 
   candidates.forEach((img,n)=>{img.classList.add('ts-photo-viewable');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',(img.alt||'Photo')+' — open full image');img.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(n)});img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(n)}})});
   closeBtn.addEventListener('click',close);prevBtn.addEventListener('click',()=>move(-1));nextBtn.addEventListener('click',()=>move(1));
@@ -338,11 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* Update 24 Public Launch Pass — real-media cleanup + sponsored ticket placement. */
 document.addEventListener('DOMContentLoaded', () => {
-  const root = (() => {
-    const p = location.pathname;
-    if (p.includes('/profiles/') || p.includes('/businesses/') || p.includes('/events/')) return '../../';
-    return './';
-  })();
+  const root = pathToSiteRoot(location.pathname);
 
   // Public-facing cleanup: remove unfinished placeholder photo tiles and friend cards.
   document.querySelectorAll('.photo-grid, .photos-grid').forEach(grid => {
@@ -428,11 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* Update 25 — universal profile navigation + canonical avatar propagation. */
 document.addEventListener('DOMContentLoaded', () => {
-  const profileRoot = (() => {
-    const p = location.pathname;
-    if (p.includes('/profiles/') || p.includes('/businesses/') || p.includes('/events/')) return '../../';
-    return './';
-  })();
+  const profileRoot = pathToSiteRoot(location.pathname);
 
   // Make sidebar section navigation behave exactly like the profile tabs.
   const openProfileTab = (id) => {
