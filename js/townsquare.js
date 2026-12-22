@@ -1,4 +1,4 @@
-import { findProfile } from './lib/find-profile.js';
+import { searchDestination } from './lib/search-destination.js';
 import { pathToSiteRoot } from './lib/path-to-site-root.js';
 import { wrapIndex } from './lib/wrap-index.js';
 
@@ -70,7 +70,7 @@ document.addEventListener('keydown',e=>{
 })();
 // TownSquare profile search
 const townSquareProfiles=[{name:"Romeo Montague",url:"/profiles/romeo-montague/"},{name:"Benvolio",url:"/profiles/benvolio/"},{name:"Mercutio",url:"/profiles/mercutio/"},{name:"Mayor Escalus",url:"/profiles/mayor-escalus/"}];
-document.querySelectorAll('.search').forEach(input=>{input.addEventListener('keydown',e=>{if(e.key==='Enter'){const hit=findProfile(input.value,townSquareProfiles);if(hit){const base=location.hostname.includes('github.io')?'/townsquare':'';location.href=base+hit.url;}}});});
+document.querySelectorAll('.search').forEach(input=>{input.addEventListener('keydown',e=>{if(e.key==='Enter'){const destination=searchDestination(input.value,townSquareProfiles,location.hostname);if(destination)location.href=destination;}});});
 
 // TownSquare business search augmentation
 document.addEventListener('DOMContentLoaded',()=>{
